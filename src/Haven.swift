@@ -35,8 +35,10 @@ private enum UI {
 struct Torrent: Decodable, Identifiable {
     let id: Int
     let name, state: String
-    let done, total: Int64
+    let done, total, uploaded: Int64
     let speed, upload: Double
+    let livePeers, seenPeers: Int
+    let eta: String?
     let finished: Bool
     let error: String?
 
@@ -45,7 +47,18 @@ struct Torrent: Decodable, Identifiable {
         if state == "paused" { return "Paused" }
         if finished { return "Complete · seeding" }
         if state == "initializing" { return "Checking…" }
-        return ByteCountFormatter.string(fromByteCount: Int64(speed * 1048576), countStyle: .file) + "/s"
+        return "Downloading"
+    }
+
+    var metrics: String {
+        var values = [
+            "↓ " + ByteCountFormatter.string(fromByteCount: Int64(speed * 1048576), countStyle: .file) + "/s",
+            "↑ " + ByteCountFormatter.string(fromByteCount: Int64(upload * 1048576), countStyle: .file) + "/s",
+            "Peers \(livePeers)/\(seenPeers)",
+            "\(uploaded.formatted(.byteCount(style: .file))) uploaded"
+        ]
+        if let eta, !finished { values.append("ETA \(eta)") }
+        return values.joined(separator: "  ·  ")
     }
 }
 
@@ -129,9 +142,10 @@ struct TorrentRow: View {
                     Text(torrent.status)
                     Text(Double(torrent.done) / Double(max(1, torrent.total)), format: .percent.precision(.fractionLength(1)))
                     Spacer()
-                    Text(torrent.done.formatted(.byteCount(style: .file)) + " van " +
+                    Text(torrent.done.formatted(.byteCount(style: .file)) + " of " +
                          torrent.total.formatted(.byteCount(style: .file)))
                 }.font(UI.mono).foregroundStyle(.secondary)
+                Text(torrent.metrics).font(UI.mono).foregroundStyle(.secondary).lineLimit(2)
             }
             let paused = torrent.state == "paused"
             Button {

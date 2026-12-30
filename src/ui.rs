@@ -45,9 +45,14 @@ fn snapshot(session: &Session) -> Value {
             .map(|(id, h)| {
                 let s = h.stats();
                 json!({"id":id,"name":h.name().unwrap_or_else(||format!("Torrent {id}")),
-            "state":s.state,"done":s.progress_bytes,"total":s.total_bytes,"finished":s.finished,
+            "state":s.state,"done":s.progress_bytes,"total":s.total_bytes,"uploaded":s.uploaded_bytes,
+            "finished":s.finished,
             "upload":s.live.as_ref().map(|l|l.upload_speed.mbps).unwrap_or_default(),
-            "speed":s.live.map(|l|l.download_speed.mbps).unwrap_or_default(),"error":s.error})
+            "speed":s.live.as_ref().map(|l|l.download_speed.mbps).unwrap_or_default(),
+            "livePeers":s.live.as_ref().map(|l|l.snapshot.peer_stats.live).unwrap_or_default(),
+            "seenPeers":s.live.as_ref().map(|l|l.snapshot.peer_stats.seen).unwrap_or_default(),
+            "eta":s.live.as_ref().and_then(|l|l.time_remaining.as_ref()).map(ToString::to_string),
+            "error":s.error})
             })
             .collect::<Vec<_>>()
     });
@@ -57,9 +62,9 @@ fn snapshot(session: &Session) -> Value {
 fn trash_paths(session: &Arc<Session>, id: usize) -> Result<Vec<PathBuf>> {
     let details = librqbit::Api::new(session.clone(), None).api_torrent_details(id.into())?;
     let root = std::fs::canonicalize(details.output_folder)?;
-    let handle = session.get(id.into()).context("Onbekende torrent")?;
+    let handle = session.get(id.into()).context("Unknown torrent")?;
     if !handle.stats().finished {
-        bail!("Alleen voltooide downloads kunnen naar de prullenmand");
+        bail!("Only completed downloads can be moved to Trash");
     }
     let selected = handle.only_files();
     let mut paths = Vec::new();
@@ -78,7 +83,7 @@ fn trash_paths(session: &Arc<Session>, id: usize) -> Result<Vec<PathBuf>> {
                 || !path.starts_with(&root)
                 || info.len() != file.len
             {
-                bail!("Bestand gewijzigd of onveilig pad: {}", path.display());
+                bail!("File changed or unsafe path: {}", path.display());
             }
             paths.push(path);
         }
@@ -103,7 +108,7 @@ async fn command(session: &Arc<Session>, line: &str) -> Result<()> {
         }
         "pause" | "resume" => {
             let id: usize = value.parse()?;
-            let handle = session.get(id.into()).context("Onbekende torrent")?;
+            let handle = session.get(id.into()).context("Unknown torrent")?;
             if action == "pause" {
                 session.pause(&handle).await?
             } else {
@@ -116,12 +121,12 @@ async fn command(session: &Arc<Session>, line: &str) -> Result<()> {
             } else if value.to_lowercase().ends_with(".torrent") {
                 AddTorrent::from_local_filename(&value)?
             } else {
-                bail!("Gebruik een magnet-link of .torrent-bestand")
+                bail!("Use a magnet link or .torrent file")
             };
             if let Some(path) = &folder {
                 let dir = std::path::Path::new(path);
                 if !dir.is_absolute() || !dir.is_dir() {
-                    bail!("Downloadmap niet beschikbaar: {path}");
+                    bail!("Download folder unavailable: {path}");
                 }
             }
             let options = AddTorrentOptions {
@@ -142,7 +147,7 @@ async fn command(session: &Arc<Session>, line: &str) -> Result<()> {
             }
             println!("{}", json!({"added":true}));
         }
-        _ => bail!("Onbekende actie"),
+        _ => bail!("Unknown action"),
     }
     Ok(())
 }
