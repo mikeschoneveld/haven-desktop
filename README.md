@@ -1,6 +1,10 @@
-# Haven Desktop
+<p align="center">
+  <img src="assets/haven-icon.png" alt="Haven sailboat logo" width="128">
+</p>
 
-A native macOS torrent client with a SwiftUI interface and a Rust download engine. Browse movie and TV catalogs, inspect torrent sources, and send downloads to folders used by Plex.
+<h1 align="center">Haven Desktop</h1>
+
+<p align="center">A native macOS torrent client with a SwiftUI interface and a Rust download engine.<br>Browse movie and TV catalogs, inspect torrent sources, and send downloads to folders used by Plex.</p>
 
 > Haven is a client. It does not host or provide media files. You are responsible for choosing lawful sources and respecting copyright in your location.
 
