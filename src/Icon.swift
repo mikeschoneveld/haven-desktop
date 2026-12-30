@@ -1,6 +1,6 @@
 import AppKit
 
-let source = URL(fileURLWithPath: "assets/haven-icon.png")
+let source = URL(fileURLWithPath: "assets/haven-logo-v2.png")
 guard let mark = NSImage(contentsOf: source) else { fatalError("Cannot load Haven logo") }
 let dir = URL(fileURLWithPath: "target/Haven.iconset")
 try FileManager.default.createDirectory(at: dir, withIntermediateDirectories: true)

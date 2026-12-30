@@ -321,7 +321,7 @@ struct Content: View {
 
     private var rail: some View {
         VStack(spacing: 6) {
-            Image("HavenMark").resizable().scaledToFit().frame(width: 27, height: 27).frame(height: 34)
+            Image("HavenMark-v2").resizable().scaledToFit().frame(width: 27, height: 27).frame(height: 34)
             Divider().padding(.horizontal, 8)
             tab("movie", "Movies", "film", "1")
             tab("series", "TV Shows", "tv", "2")

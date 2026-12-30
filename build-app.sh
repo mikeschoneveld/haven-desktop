@@ -9,8 +9,8 @@ app=Haven.app/Contents
 mkdir -p "$app/MacOS" "$app/Resources" target
 cp "$1" "$app/MacOS/webtorrent-rs"
 swiftc -module-cache-path target/swift-cache -parse-as-library -O src/Haven.swift src/Catalog.swift -o "$app/MacOS/Haven"
-cp assets/Haven.icns "$app/Resources/Haven.icns"
-cp assets/haven-icon.png "$app/Resources/HavenMark.png"
+cp assets/Haven-v2.icns "$app/Resources/Haven-v2.icns"
+cp assets/haven-logo-v2.png "$app/Resources/HavenMark-v2.png"
 cat > "$app/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
@@ -18,7 +18,7 @@ cat > "$app/Info.plist" <<'PLIST'
 <key>CFBundleIdentifier</key><string>local.webtorrent.haven</string>
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleName</key><string>Haven</string>
-<key>CFBundleIconFile</key><string>Haven.icns</string>
+<key>CFBundleIconFile</key><string>Haven-v2.icns</string>
 <key>CFBundleDocumentTypes</key><array><dict>
 <key>CFBundleTypeName</key><string>BitTorrent</string>
 <key>CFBundleTypeRole</key><string>Viewer</string>
@@ -35,7 +35,7 @@ cat > "$app/Info.plist" <<'PLIST'
 <key>CFBundleURLName</key><string>Magnet-link</string>
 <key>CFBundleURLSchemes</key><array><string>magnet</string></array>
 </dict></array>
-<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleVersion</key><string>2</string>
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
 </dict></plist>
 PLIST

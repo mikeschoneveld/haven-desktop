@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/haven-icon.png" alt="Haven app logo" width="128">
+  <img src="assets/haven-logo-v2.png" alt="Haven app logo" width="128">
 </p>
 
 <h1 align="center">Haven Desktop</h1>
