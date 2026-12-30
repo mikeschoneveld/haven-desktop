@@ -12,10 +12,10 @@
 
 ## Screenshots
 
-The screenshots below show the live catalog and a title details view with source filters.
+The screenshots below show the live Action catalog and a title details view with source filters.
 
 <p align="center">
-  <img src="screenshots/catalog.png" alt="Haven movie catalog with a populated poster grid and filters" width="100%">
+  <img src="screenshots/catalog.png" alt="Haven movie catalog filtered to Action, with a populated poster grid" width="100%">
 </p>
 
 <p align="center">
