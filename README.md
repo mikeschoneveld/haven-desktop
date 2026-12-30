@@ -6,7 +6,7 @@
 
 <p align="center">A native macOS torrent client with a SwiftUI interface and a Rust download engine.<br>Browse movie and TV catalogs, inspect torrent sources, and send downloads to folders you choose.</p>
 
-<p align="center"><a href="https://github.com/mikeschoneveld/haven-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/mikeschoneveld/haven-desktop?label=Download%20for%20macOS" alt="Latest macOS release"></a></p>
+<p align="center"><a href="https://github.com/mikeschoneveld/haven-desktop/releases"><img src="https://img.shields.io/github/v/release/mikeschoneveld/haven-desktop?label=Download%20for%20macOS" alt="macOS prerelease"></a></p>
 
 > Haven is a client. It does not host or provide media files. You are responsible for choosing lawful sources and respecting copyright in your location.
 
@@ -40,7 +40,7 @@ Catalog metadata comes from Cinemeta. Torrent source listings come from the Torr
 
 ## Download
 
-Download the latest macOS build from [GitHub Releases](https://github.com/mikeschoneveld/haven-desktop/releases/latest). Unzip `Haven-macos.zip` and move `Haven.app` to Applications.
+Download the Apple Silicon build from [GitHub Releases](https://github.com/mikeschoneveld/haven-desktop/releases). Unzip `Haven-macos-arm64.zip` and move `Haven.app` to Applications. Intel Macs are not supported by this build.
 
 Release builds are currently unsigned and not notarized. macOS may show a security warning on first launch. A signed and notarized release needs an Apple Developer account and its credentials configured for the release workflow.
 

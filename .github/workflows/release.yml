@@ -28,9 +28,9 @@ jobs:
         run: sh build-app.sh target/release/webtorrent-rs
 
       - name: Package app
-        run: ditto -c -k --sequesterRsrc --keepParent Haven.app Haven-macos.zip
+        run: ditto -c -k --sequesterRsrc --keepParent Haven.app Haven-macos-arm64.zip
 
       - name: Publish GitHub release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" Haven-macos.zip --title "$GITHUB_REF_NAME" --generate-notes --prerelease
+        run: gh release create "$GITHUB_REF_NAME" Haven-macos-arm64.zip --title "$GITHUB_REF_NAME" --generate-notes --prerelease
