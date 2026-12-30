@@ -4,7 +4,7 @@
 
 <h1 align="center">Haven Desktop</h1>
 
-<p align="center">A native macOS torrent client with a SwiftUI interface and a Rust download engine.<br>Browse movie and TV catalogs, inspect torrent sources, and send downloads to folders used by Plex.</p>
+<p align="center">A native macOS torrent client with a SwiftUI interface and a Rust download engine.<br>Browse movie and TV catalogs, inspect torrent sources, and send downloads to folders you choose.</p>
 
 <p align="center"><a href="https://github.com/mikeschoneveld/haven-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/mikeschoneveld/haven-desktop?label=Download%20for%20macOS" alt="Latest macOS release"></a></p>
 
@@ -12,15 +12,12 @@
 
 ## Screenshots
 
-The screenshots below show the live Action catalog and a title details view with source filters.
+The screenshot below shows the live Action catalog with a populated poster grid.
 
 <p align="center">
   <img src="screenshots/catalog.png" alt="Haven movie catalog filtered to Action, with a populated poster grid" width="100%">
 </p>
 
-<p align="center">
-  <img src="screenshots/title-details.png" alt="Haven title details and torrent source list" width="100%">
-</p>
 
 ## Features
 
@@ -46,7 +43,7 @@ Release builds are currently unsigned and not notarized. macOS may show a securi
 ## Requirements
 
 - macOS
-- Xcode Command Line Tools, including Swift and `iconutil`
+- Xcode Command Line Tools, including Swift
 - Rust and Cargo
 
 Install the Xcode Command Line Tools if needed:
@@ -83,7 +80,7 @@ Choose **Movies** or **TV Shows**, then search by title or IMDb ID. Select a cat
 
 A source without a selected file downloads the full torrent. Completed torrents continue seeding while Haven is running until paused or removed. Peers in a torrent swarm can see your IP address.
 
-Open **Download folders** with `⌘,` to set destinations. Haven uses `~/Downloads/Plex/Movies` and `~/Downloads/Plex/TV` when those folders exist. Otherwise, new downloads use `~/Downloads/Haven`. Folder changes apply to new downloads. Plex may need to scan the folders before new media appears in its library.
+Open **Download folders** with `⌘,` to choose where movies, TV shows, and other downloads are saved. By default, Haven uses `~/Downloads/Haven/Movies`, `~/Downloads/Haven/TV`, and `~/Downloads/Haven`. Folder changes apply to new downloads. Point your media player or library manager at those folders if you want it to find the files automatically.
 
 When opening a `.torrent` file or magnet link, choose a destination and start the download. In **Downloads**, remove a torrent to stop it in Haven. For completed torrents, Haven can also move the selected files to the macOS Trash.
 

@@ -161,7 +161,7 @@ async fn local_controls() -> Result<()> {
     assert!(command(&session, r#"["add","/etc/passwd",null,null]"#)
         .await
         .is_err());
-    let dest = dir.path().join("Plex Movies");
+    let dest = dir.path().join("Haven Movies");
     let add = json!(["add", "test.torrent", 0, dest]).to_string();
     assert!(command(&session, &add).await.is_err());
     std::fs::create_dir(&dest)?;

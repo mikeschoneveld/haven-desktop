@@ -151,7 +151,7 @@ struct TorrentRow: View {
                 }
                 Button("Cancel", role: .cancel) {}
             } message: {
-                Text("Haven will stop seeding. Files in the Trash will no longer be available in Plex.")
+                Text("Haven will stop seeding. Files in the Trash will no longer be available to your media player or library manager.")
             }
         }.padding(.vertical, 10).controlSize(.small)
     }
@@ -261,7 +261,7 @@ struct Content: View {
             Divider()
             FolderRow(title: "Other torrents", path: $other)
             Divider()
-            Text("Use the same folders as Plex for movies and TV shows. Enable automatic scanning in Plex.")
+            Text("Choose folders your media player or library manager can scan automatically.")
                 .foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             HStack { Spacer(); Button("Done") { foldersOpen = false }.buttonStyle(PanelButton(primary: true)).keyboardShortcut(.defaultAction) }
         }.padding(18).frame(width: 520).background(UI.canvas.ignoresSafeArea())
@@ -779,8 +779,7 @@ private struct CatalogGrid: View {
 }
 
 private func libraryPath(_ name: String) -> String {
-    let path = URL.downloadsDirectory.appending(path: "Plex").appending(path: name).path
-    return FileManager.default.fileExists(atPath: path) ? path : URL.downloadsDirectory.appending(path: "Haven").path
+    URL.downloadsDirectory.appending(path: "Haven").appending(path: name).path
 }
 
 private struct FolderRow: View {
