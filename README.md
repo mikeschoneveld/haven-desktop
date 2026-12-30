@@ -4,6 +4,18 @@ A native macOS torrent client with a SwiftUI interface and a Rust download engin
 
 > Haven is a client. It does not host or provide media files. You are responsible for choosing lawful sources and respecting copyright in your location.
 
+## Screenshots
+
+The screenshots below show the live catalog and a title details view with source filters.
+
+<p align="center">
+  <img src="screenshots/catalog.png" alt="Haven movie catalog with a populated poster grid and filters" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/title-details.png" alt="Haven title details and torrent source list" width="100%">
+</p>
+
 ## Features
 
 - Native macOS interface for movies, TV shows, and downloads
