@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/haven-icon.png" alt="Haven sailboat logo" width="128">
+  <img src="assets/haven-icon.png" alt="Haven app logo" width="128">
 </p>
 
 <h1 align="center">Haven Desktop</h1>
@@ -15,11 +15,11 @@
 The screenshots below show the populated movie and TV show catalogs, filtered by genre.
 
 <p align="center">
-  <img src="screenshots/action-catalog.png" alt="Haven movie catalog filtered to Action, with a populated poster grid" width="100%">
+  <img src="screenshots/action-catalog.jpg" alt="Haven movie catalog filtered to Action, with a populated poster grid" width="100%">
 </p>
 
 <p align="center">
-  <img src="screenshots/tv-crime.png" alt="Haven TV show catalog filtered to Crime, with a populated poster grid" width="100%">
+  <img src="screenshots/tv-crime.jpg" alt="Haven TV show catalog filtered to Crime, with a populated poster grid" width="100%">
 </p>
 
 

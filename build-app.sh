@@ -10,6 +10,7 @@ mkdir -p "$app/MacOS" "$app/Resources" target
 cp "$1" "$app/MacOS/webtorrent-rs"
 swiftc -module-cache-path target/swift-cache -parse-as-library -O src/Haven.swift src/Catalog.swift -o "$app/MacOS/Haven"
 cp assets/Haven.icns "$app/Resources/Haven.icns"
+cp assets/haven-icon.png "$app/Resources/HavenMark.png"
 cat > "$app/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
@@ -38,6 +39,7 @@ cat > "$app/Info.plist" <<'PLIST'
 <key>CFBundleShortVersionString</key><string>0.1.0</string>
 </dict></plist>
 PLIST
+printf 'APPL????' > "$app/PkgInfo"
 codesign --force --sign - "$app/MacOS/webtorrent-rs"
 codesign --force --sign - Haven.app
 codesign --verify --deep --strict Haven.app

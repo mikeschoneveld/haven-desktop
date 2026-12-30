@@ -14,17 +14,18 @@ private struct PanelButton: ButtonStyle {
 }
 
 private enum UI {
-    static let accent = Color(red: 0.35, green: 0.40, blue: 0.95)
+    static let accent = Color(red: 1, green: 0.42, blue: 0.31)
     private static func adaptive(_ dark: NSColor, _ light: NSColor) -> Color {
         Color(nsColor: NSColor(name: nil) { appearance in
             appearance.bestMatch(from: [.darkAqua, .aqua]) == .darkAqua ? dark : light
         })
     }
-    static let highlight = adaptive(NSColor(red: 0.58, green: 0.62, blue: 1, alpha: 1),
-                                    NSColor(red: 0.25, green: 0.30, blue: 0.8, alpha: 1))
-    static let surface = adaptive(NSColor(red: 0.047, green: 0.047, blue: 0.055, alpha: 1),
-                                  NSColor(white: 0.97, alpha: 1))
-    static let canvas = adaptive(NSColor(red: 0.067, green: 0.067, blue: 0.076, alpha: 1), .white)
+    static let highlight = adaptive(NSColor(red: 1, green: 0.51, blue: 0.39, alpha: 1),
+                                    NSColor(red: 0.76, green: 0.23, blue: 0.16, alpha: 1))
+    static let surface = adaptive(NSColor(red: 0.075, green: 0.12, blue: 0.20, alpha: 1),
+                                  NSColor(red: 0.95, green: 0.965, blue: 0.98, alpha: 1))
+    static let canvas = adaptive(NSColor(red: 0.045, green: 0.075, blue: 0.135, alpha: 1),
+                                 NSColor(red: 0.985, green: 0.99, blue: 1, alpha: 1))
     static let mono = Font.system(size: 11, design: .monospaced)
     static let stroke = Color.primary.opacity(0.13)
     static let field = RoundedRectangle(cornerRadius: 5)
@@ -320,7 +321,7 @@ struct Content: View {
 
     private var rail: some View {
         VStack(spacing: 6) {
-            Image(systemName: "sailboat.fill").font(.title2).foregroundStyle(UI.highlight).frame(height: 34)
+            Image("HavenMark").resizable().scaledToFit().frame(width: 27, height: 27).frame(height: 34)
             Divider().padding(.horizontal, 8)
             tab("movie", "Movies", "film", "1")
             tab("series", "TV Shows", "tv", "2")
