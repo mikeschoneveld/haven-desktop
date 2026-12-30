@@ -595,7 +595,7 @@ struct Details: View {
                         Text(order.rawValue).tag(order)
                     }
                 }
-            }.help("Popular toont de meeste gemelde seeders eerst.")
+            }.help("Popular sorts by reported seeder count.")
         }.padding(.horizontal, 14).frame(height: 44)
     }
 
@@ -608,14 +608,14 @@ struct Details: View {
                     Label(source.seeders.map(String.init) ?? "–", systemImage: "person.2")
                         .foregroundStyle(.green).frame(width: 74, alignment: .leading).help("Seeders")
                     Label(source.sizeLabel ?? "–", systemImage: "externaldrive")
+                        .lineLimit(1).minimumScaleFactor(0.8).frame(width: 112, alignment: .leading)
                     if source.fileIdx == nil { Text("Full torrent").foregroundStyle(.orange) }
                 }.font(UI.mono)
                 Text(source.displayTitle).font(UI.mono).foregroundStyle(.secondary)
                     .lineLimit(3).truncationMode(.middle).help(source.title ?? source.id).textSelection(.enabled)
-            }
-            Spacer(minLength: 0)
+            }.frame(maxWidth: .infinity, alignment: .leading)
             Button { download(source) } label: { Label("Download", systemImage: "arrow.down") }
-                .buttonStyle(PanelButton(primary: true))
+                .buttonStyle(PanelButton(primary: true)).fixedSize()
         }.padding(.horizontal, 14).padding(.vertical, 11)
     }
 
