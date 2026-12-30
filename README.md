@@ -1,0 +1,105 @@
+# Haven Desktop
+
+A native macOS torrent client with a SwiftUI interface and a Rust download engine. Browse movie and TV catalogs, inspect torrent sources, and send downloads to folders used by Plex.
+
+> Haven is a client. It does not host or provide media files. You are responsible for choosing lawful sources and respecting copyright in your location.
+
+## Features
+
+- Native macOS interface for movies, TV shows, and downloads
+- Catalog search by title or IMDb ID, with genre, year, rating, and sort filters
+- Automatic catalog pagination while scrolling
+- Torrent source filters for resolution, seeders, and file size
+- Movie and episode details, posters, and source metadata
+- Separate destinations for movies, TV shows, and other torrents
+- Open `.torrent` files and `magnet:` links with Haven
+- Pause, resume, and remove downloads
+- Optional removal of completed files to the macOS Trash
+- Rust BitTorrent engine built on [`librqbit`](https://github.com/ikatson/rqbit)
+
+Catalog metadata comes from Cinemeta. Torrent source listings come from the Torrentio Stremio add-on. Those services are external and can change or become unavailable. Haven does not bundle them or guarantee source availability.
+
+## Requirements
+
+- macOS
+- Xcode Command Line Tools, including Swift and `iconutil`
+- Rust and Cargo
+
+Install the Xcode Command Line Tools if needed:
+
+```sh
+xcode-select --install
+```
+
+Install Rust through [rustup](https://rustup.rs/) if it is not already available.
+
+## Build and run
+
+From the repository directory, build the release engine and macOS app:
+
+```sh
+sh build-app.sh
+```
+
+The script builds `Haven.app` and opens it. To run the app with a debug engine during development:
+
+```sh
+cargo run
+```
+
+To build just the Rust engine:
+
+```sh
+cargo build --release --locked
+```
+
+## Use
+
+Choose **Movies** or **TV Shows**, then search by title or IMDb ID. Select a catalog item to view its details and available sources. For TV shows, choose a season and episode. Use the source filters to narrow results, then select **Download**.
+
+A source without a selected file downloads the full torrent. Completed torrents continue seeding while Haven is running until paused or removed. Peers in a torrent swarm can see your IP address.
+
+Open **Download folders** with `⌘,` to set destinations. Haven uses `~/Downloads/Plex/Movies` and `~/Downloads/Plex/TV` when those folders exist. Otherwise, new downloads use `~/Downloads/Haven`. Folder changes apply to new downloads. Plex may need to scan the folders before new media appears in its library.
+
+When opening a `.torrent` file or magnet link, choose a destination and start the download. In **Downloads**, remove a torrent to stop it in Haven. For completed torrents, Haven can also move the selected files to the macOS Trash.
+
+## Command-line engine
+
+The Rust client supports ordinary BitTorrent peers. WebRTC and browser peers are not supported.
+
+Download a torrent into a dedicated folder:
+
+```sh
+cargo run -- download ./example.torrent ./downloads
+```
+
+Stream the largest file to a player that accepts standard input, such as `mpv`:
+
+```sh
+cargo run -- stream ./example.torrent ./stream-cache | mpv -
+```
+
+A full magnet link can be used in place of the torrent file. Quote it in the shell. The client stores downloaded data on disk, including during streaming. Seeking through a pipe is limited. The command exits when the transfer or stream ends, or when interrupted with `Ctrl+C`.
+
+## Tests
+
+Run the Rust test suite:
+
+```sh
+cargo test --locked
+```
+
+Run the Swift catalog checks after building the app:
+
+```sh
+swiftc src/Catalog.swift tests/CatalogCheck.swift -o target/catalog-check
+./target/catalog-check
+```
+
+## Data and privacy
+
+The app stores its torrent session under `~/Library/Application Support/Haven`. Search terms and catalog requests go to Cinemeta. Opening a title requests source listings from Torrentio. Poster images are fetched from the image service referenced by catalog metadata. Torrent peers can see your IP address during transfers.
+
+## License
+
+No license has been assigned yet. All rights remain with their respective owners until a license is added.

@@ -1,0 +1,13 @@
+[package]
+name = "webtorrent-rs"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+anyhow = "1"
+serde_json = "1"
+librqbit = { version = "8.1.1", default-features = false, features = ["rust-tls"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "io-std", "io-util", "signal", "time"] }
+
+[dev-dependencies]
+tempfile = "3"

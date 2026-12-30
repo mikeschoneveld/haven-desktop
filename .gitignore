@@ -1,0 +1,11 @@
+# Build products
+/target/
+/Haven.app/
+/downloads/
+
+# macOS metadata
+.DS_Store
+
+# Local torrent fixtures and downloads
+*.torrent
+*.part
