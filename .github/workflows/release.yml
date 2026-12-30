@@ -1,0 +1,36 @@
+name: Build macOS release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-14
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Test Rust engine
+        run: cargo test --locked
+
+      - name: Build release engine
+        run: cargo build --release --locked
+
+      - name: Build Haven app
+        run: sh build-app.sh target/release/webtorrent-rs
+
+      - name: Package app
+        run: ditto -c -k --sequesterRsrc --keepParent Haven.app Haven-macos.zip
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" Haven-macos.zip --title "$GITHUB_REF_NAME" --generate-notes --prerelease

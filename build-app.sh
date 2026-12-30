@@ -9,8 +9,7 @@ app=Haven.app/Contents
 mkdir -p "$app/MacOS" "$app/Resources" target
 cp "$1" "$app/MacOS/webtorrent-rs"
 swiftc -module-cache-path target/swift-cache -parse-as-library -O src/Haven.swift src/Catalog.swift -o "$app/MacOS/Haven"
-swift -module-cache-path target/swift-cache src/Icon.swift
-iconutil -c icns target/Haven.iconset -o "$app/Resources/Haven.icns"
+cp assets/Haven.icns "$app/Resources/Haven.icns"
 cat > "$app/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
@@ -42,4 +41,6 @@ PLIST
 codesign --force --sign - "$app/MacOS/webtorrent-rs"
 codesign --force --sign - Haven.app
 codesign --verify --deep --strict Haven.app
-open Haven.app
+if [ "${GITHUB_ACTIONS:-}" != "true" ]; then
+    open Haven.app
+fi

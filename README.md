@@ -6,6 +6,8 @@
 
 <p align="center">A native macOS torrent client with a SwiftUI interface and a Rust download engine.<br>Browse movie and TV catalogs, inspect torrent sources, and send downloads to folders used by Plex.</p>
 
+<p align="center"><a href="https://github.com/mikeschoneveld/haven-desktop/releases/latest"><img src="https://img.shields.io/github/v/release/mikeschoneveld/haven-desktop?label=Download%20for%20macOS" alt="Latest macOS release"></a></p>
+
 > Haven is a client. It does not host or provide media files. You are responsible for choosing lawful sources and respecting copyright in your location.
 
 ## Screenshots
@@ -34,6 +36,12 @@ The screenshots below show the live catalog and a title details view with source
 - Rust BitTorrent engine built on [`librqbit`](https://github.com/ikatson/rqbit)
 
 Catalog metadata comes from Cinemeta. Torrent source listings come from the Torrentio Stremio add-on. Those services are external and can change or become unavailable. Haven does not bundle them or guarantee source availability.
+
+## Download
+
+Download the latest macOS build from [GitHub Releases](https://github.com/mikeschoneveld/haven-desktop/releases/latest). Unzip `Haven-macos.zip` and move `Haven.app` to Applications.
+
+Release builds are currently unsigned and not notarized. macOS may show a security warning on first launch. A signed and notarized release needs an Apple Developer account and its credentials configured for the release workflow.
 
 ## Requirements
 
