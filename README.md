@@ -12,10 +12,14 @@
 
 ## Screenshots
 
-The screenshot below shows the live Action catalog with a populated poster grid.
+The screenshots below show the populated movie and TV show catalogs, filtered by genre.
 
 <p align="center">
   <img src="screenshots/action-catalog.png" alt="Haven movie catalog filtered to Action, with a populated poster grid" width="100%">
+</p>
+
+<p align="center">
+  <img src="screenshots/tv-crime.png" alt="Haven TV show catalog filtered to Crime, with a populated poster grid" width="100%">
 </p>
 
 
